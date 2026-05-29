@@ -1,0 +1,14 @@
+<h1>Edit Trip</h1>
+
+<form action="/travel/update/{{tripid}}" method="POST">
+    <label>Name</label>
+    <input type="text" name="name" value="{{trip.name}}">
+
+    <label>Image</label>
+    <input type="text" name="image" value="{{trip.image}}">
+
+    <label>Description</label>
+    <textarea name="description">{{trip.description}}</textarea>
+
+    <button type="submit">Update Trip</button>
+</form>

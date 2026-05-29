@@ -11,16 +11,18 @@
 		<div id="page">
 			{{> header}}
 				<div id="contents">
-					</div class="box">
+					<div class="box">
 						<div>
 							<div class="body">
 								<h1>Travel</h1>
 								<ul id="sites">
 			{{#each trips}}
 									<li>
-										<a href=“travel"><img src="images/{{this.image}}" alt="Img"></a>
-										<h2><a href=“travel">{{this.name}}</a></h2>
-										{{{description}}}
+										<a href="travel">
+											<img src="/images/{{this.image}}" alt="Img"></a>
+										<h2><a href="travel">{{this.name}}</a></h2>
+										{{{this.description}}}
+										<a href="/travel/edit/{{@index}}">Edit</a>
 									</li>
 			{{/each}}
 								</ul>
