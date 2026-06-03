@@ -1,33 +1,69 @@
-var fs = require('fs');
-var trips = JSON.parse(fs.readFileSync('./app_server/data/trips.json', 'utf8'));
+// GET /travel - list all trips using API
+const travel = async (req, res) => {
+    try {
+        const response = await fetch('http://localhost:3000/api/trips');
+        const trips = await response.json();
+        
+        let message = null;
 
-/* GET travel view */
-const travel = (req, res) => { 
-    res.render('travel', { title: 'Travlr Getaways', trips: trips });
+        // Condition 1: API did not return an array
+        if (!Array.isArray(trips)) {
+            message = "API lookup error";
+            trips = [];
+        } 
+
+        // Condition 2: API returned an empty array
+        else if (trips.length === 0) {
+            message = "No trips found";
+        }
+
+        res.render('travel', { 
+            title: 'Travlr Getaways', 
+            trips: trips,
+            message: message
+        });
+    } catch (err) {
+        res.status(500).json(err);
+    }
 };
 
-const editTrip = (req, res) => {
-    const tripid = req.params.tripid;
-    const trip = trips[tripid];
+// GET /travel/edit/:tripid - load one trip using API
+const editTrip = async (req, res) => {
+    try {
+        const tripid = req.params.tripid;
 
-    res.render('edit-travel', {
-        title: 'Edit Trip',
-        trip: trip,
-        tripid: tripid
-    });
-}
+        const response = await fetch(`http://localhost:3000/api/trips/${tripid}`);
+        const trip = await response.json();
 
-const updateTrip = (req, res) => {
-    const tripid = req.params.tripid;
+        res.render('edit-travel', { 
+            title: 'Edit Trip', 
+            trip: trip,
+            tripid: tripid
+        });
+    } catch (err) {
+        res.status(500).json(err);
+    }
+};
 
-    trips[tripid].name = req.body.name;
-    trips[tripid].image = req.body.image;
-    trips[tripid].description = req.body.description;
+// POST /travel/update/:tripid - update trip using API
+const updateTrip = async (req, res) => {
+    try {
+        const tripid = req.params.tripid;
 
-    // Save back to JSON file
-    fs.writeFileSync('./app_server/data/trips.json', JSON.stringify(trips, null, 2));
-    
-    res.redirect('/travel');
+        await fetch(`http://localhost:3000/api/trips/${tripid}`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                name: req.body.name,
+                image: req.body.image,
+                code: req.body.description
+            })
+        });
+
+        res.redirect('/travel');
+    } catch (err) {
+        res.status(500).json(err);
+    }
 };
 
 module.exports = {
