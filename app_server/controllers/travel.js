@@ -56,7 +56,7 @@ const updateTrip = async (req, res) => {
             body: JSON.stringify({
                 name: req.body.name,
                 image: req.body.image,
-                code: req.body.description
+                description: req.body.description
             })
         });
 
