@@ -1,35 +1,73 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
 import { Trip } from '../models/trip';
+import { AuthService } from '../auth/auth.service';
+import { AuthResponse } from '../models/auth-response';
+import { User } from '../models/user';
 
 @Injectable({
     providedIn: 'root',
 })
 
 export class TripData {
-   private url = 'http://localhost:3000/api/trips';
+   private apiBase = 'http://localhost:3000/api';
 
-  constructor(private http: HttpClient) {}
+  constructor(
+    private http: HttpClient,
+    private authService: AuthService
+  ) {}
 
-  public getTrips(): Observable<Trip[]> {
-    console.log('Inside TripDataService::getTrips');
-    return this.http.get<Trip[]>(this.url);
+  // Helper to attach JWT
+  private getAuthHeaders(): HttpHeaders {
+    const token = this.authService.getToken();
+    return new HttpHeaders({
+      Authorization: `Bearer ${token}`
+    });
   }
 
-  public getTrip(tripId: string): Observable<Trip> {
-    console.log('Inside TripDataService::getTrip');
-    return this.http.get<Trip>(`${this.url}/${tripId}`);
+  // GET all trips (public)
+  getTrips(): Observable<Trip[]> {
+    return this.http.get<Trip[]>(`${this.apiBase}/trips`);
   }
 
-  public addTrip(formData: Trip): Observable<Trip> {
-    console.log('Inside TripDataService::addTrip');
-    return this.http.post<Trip>(this.url, formData);
+  // GET one trip (public)
+  getTrip(code: string): Observable<Trip> {
+    return this.http.get<Trip>(`${this.apiBase}/trips/${code}`);
   }
 
-  public updateTrip(trip: Trip): Observable<Trip> {
-    console.log('Inside TripDataService::updateTrip');
-    return this.http.put<Trip>(`${this.url}/${trip.code}`, trip);
+  // POST new trip (protected)
+  addTrip(formData: Trip): Observable<Trip> {
+    return this.http.post<Trip>(
+    `${this.apiBase}/trips`,
+      formData,
+      { headers: this.getAuthHeaders() }
+    );
+  }
+
+  // PUT update trip (protected)
+  updateTrip(code: string, trip:Trip): Observable<Trip> {
+    return this.http.put<Trip>(
+      `${this.apiBase}/trips/${code}`,
+      trip,
+      { headers: this.getAuthHeaders() }
+    );
+  }
+
+  // Add Login Endpoint
+  login(user: User, passwd: string): Observable<AuthResponse> {
+    return this.http.post<AuthResponse>(
+      `${this.apiBase}/login`,
+      { email: user.email, passwd: passwd }
+    );
+  }
+
+  // Add Register Endpoint
+  register(user: User, passwd: string): Observable<AuthResponse> {
+    return this.http.post<AuthResponse>(
+      `${this.apiBase}/register`,
+      { email: user.email, name: user.name, password: passwd}
+    );
   }
 }

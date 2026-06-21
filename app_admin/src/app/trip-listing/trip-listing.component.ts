@@ -1,13 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TripCardComponent } from '../trip-card/trip-card.component';
-
 import { TripData } from '../services/trip-data';
 import { Trip } from '../models/trip';
-
 import { Router } from '@angular/router';
 import { ChangeDetectorRef } from '@angular/core';
-
+import { AuthService } from '../auth/auth.service';
 @Component({
   selector: 'app-trip-listing',
   standalone: true,
@@ -21,7 +19,7 @@ export class TripListingComponent implements OnInit {
   trips!: Trip[];
   message: string = '';
 
-  constructor(private tripData: TripData, private router: Router, private cdr: ChangeDetectorRef) {
+  constructor(private tripData: TripData, private router: Router, private cdr: ChangeDetectorRef, public authService: AuthService) {
     console.log('trip-listing constructor called');
   }
 

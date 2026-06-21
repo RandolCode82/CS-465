@@ -1,13 +1,15 @@
-import { ApplicationConfig } from '@angular/core';
-import { provideHttpClient } from '@angular/common/http';
+import { ApplicationConfig, importProvidersFrom } from '@angular/core';
+import { HttpClientModule, provideHttpClient } from '@angular/common/http';
 import { routes } from './routes';
 import { provideRouter } from '@angular/router';
-
+import { authInterceptProvider } from './utils/jwt-interceptor';
 
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideRouter(routes),
-    provideHttpClient()
+    provideHttpClient(),
+    importProvidersFrom(HttpClientModule),
+    authInterceptProvider
   ]
 };

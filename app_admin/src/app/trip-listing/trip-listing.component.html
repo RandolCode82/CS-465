@@ -1,7 +1,12 @@
 <!-- <pre>{{trips | json}}</pre> --> 
  
  <div>
-    <button (click)="addTrip()" class=" btn btn-info">Add Trip</button>
+    <button 
+    *ngIf="authService.isLoggedIn()"
+    (click)="addTrip()" 
+    class=" btn btn-info">
+    Add Trip
+   </button>
  </div>
 
  <div class="container mt-4">

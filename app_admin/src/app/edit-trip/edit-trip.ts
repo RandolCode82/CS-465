@@ -11,8 +11,6 @@ import { Trip } from '../models/trip';
   imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './edit-trip.html',
   styleUrl: './edit-trip.css',
-  
-
 })
 
 
@@ -50,7 +48,7 @@ ngOnInit(): void {
       start: ['', Validators.required],
       resort: ['', Validators.required],
       perPerson: ['', Validators.required],
-      image: ['', Validators.required],
+      image: [''],
       description: ['', Validators.required]
     })
 
@@ -80,7 +78,9 @@ ngOnInit(): void {
 
     if(this.editForm.valid)
     {
-      this.tripData.updateTrip(this.editForm.value).subscribe({
+      this.tripData.updateTrip(
+        this.editForm.value.code,
+      this.editForm.value).subscribe({
         next: (value: any) => {
           console.log(value);
           this.router.navigate(['']);

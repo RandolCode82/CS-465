@@ -1,9 +1,23 @@
 <!-- <h1>{{ title }}</h1> --> 
-<nav class="navbar navbar-default"> 
+<app-navbar> 
     <div class="container-fluid"> 
         <a class="navbar-brand" href="#">Travlr Getaways</a> 
+
+        <!-- Login when logged out -->
+         <a *ngIf="!authService.isLoggedIn()"
+            routerLink="/login"
+            class="navbar-text navbar-link">
+            Login
+        </a>
+
+        <!-- Logout when logged in -->
+        <a *ngIf="authService.isLoggedIn()"
+        (click)="logout()"
+        class="navbar-text navbar-link">
+        Logout
+        </a>
     </div> 
-</nav> 
+</app-navbar> 
 
 <div class="container">
     <router-outlet></router-outlet>
